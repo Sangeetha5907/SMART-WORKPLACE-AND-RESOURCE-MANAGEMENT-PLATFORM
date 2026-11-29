@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Workplace Issue and Resource Management Platform</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="login-page">
+  <form id="login-form" class="login-card" novalidate>
+    <div class="logo"><i data-lucide="building-2"></i></div>
+    <h1>Smart Workplace</h1>
+    <p class="muted">Issue &amp; Resource Management Platform</p>
+    <div class="field"><label>Email</label><input id="email" type="email" placeholder="admin@company.com"></div>
+    <div class="field"><label>Password</label>
+      <div class="pw"><input id="password" type="password" placeholder="Min 4 characters">
+      <button type="button" id="toggle-pw" class="icon-btn"><i data-lucide="eye"></i></button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="remember"> Remember me</label>
+    <small id="login-error" class="error"></small>
+    <button class="btn primary full">Login</button>
+    <button type="button" id="demo-login" class="btn ghost full">Use Demo Login</button>
+  </form>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="brand"><i data-lucide="building-2"></i><span>Smart Workplace</span></div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button id="menu-btn" class="icon-btn"><i data-lucide="menu"></i></button>
+      <h2 id="page-title">Dashboard</h2>
+      <div class="top-right">
+        <button id="theme-btn" class="icon-btn"><i data-lucide="moon"></i></button>
+        <button id="bell" class="icon-btn"><i data-lucide="bell"></i><span id="badge">0</span></button>
+        <div class="avatar" id="avatar">AU</div>
+      </div>
+    </header>
+
+    <div id="pages">
+      <!-- Dashboard -->
+      <section id="dashboard" class="page">
+        <div id="stats" class="grid stats"></div>
+        <div class="grid two">
+          <div class="card"><h3>Issues Overview</h3><div class="chart-box"><canvas id="c-overview"></canvas></div></div>
+          <div class="card"><h3>Priority Distribution</h3><div class="chart-box"><canvas id="c-priority"></canvas></div></div>
+          <div class="card"><h3>Monthly Issue Trends</h3><div class="chart-box"><canvas id="c-monthly"></canvas></div></div>
+          <div class="card"><h3>Resource Utilization</h3><div class="chart-box"><canvas id="c-util"></canvas></div></div>
+        </div>
+        <div class="grid two">
+          <div class="card"><h3>Recent Issues</h3><div class="table-wrap" id="recent-issues"></div></div>
+          <div class="card"><h3>Recent Activities</h3><ul id="activities" class="list"></ul></div>
+        </div>
+      </section>
+
+      <!-- Issue Management -->
+      <section id="issues" class="page">
+        <div class="toolbar">
+          <input id="i-search" placeholder="Search issues...">
+          <select id="i-cat"></select><select id="i-pri"></select><select id="i-stat"></select>
+          <select id="i-sort">
+            <option value="new">Newest first</option><option value="old">Oldest first</option>
+            <option value="pri">Priority</option><option value="title">Title A-Z</option>
+          </select>
+        </div>
+        <div class="card"><div class="table-wrap" id="issue-table"></div></div>
+      </section>
+
+      <!-- Report an Issue -->
+      <section id="report" class="page">
+        <div class="card narrow"><h3>Report a Workplace Issue</h3><form id="report-form" novalidate></form></div>
+      </section>
+
+      <!-- Resources -->
+      <section id="resources" class="page">
+        <div class="toolbar">
+          <input id="r-search" placeholder="Search resources..."><select id="r-cat"></select>
+          <button class="btn primary" id="add-resource">+ Add Resource</button>
+        </div>
+        <div id="resource-grid" class="grid cards"></div>
+      </section>
+
+      <!-- Booking -->
+      <section id="booking" class="page">
+        <div class="toolbar"><button class="btn primary" id="add-booking">+ Book a Resource</button></div>
+        <div class="card"><h3>Bookings &amp; History</h3><div class="table-wrap" id="booking-table"></div></div>
+      </section>
+
+      <!-- Employees -->
+      <section id="employees" class="page">
+        <div class="toolbar">
+          <input id="e-search" placeholder="Search employees..."><select id="e-dept"></select>
+          <button class="btn primary" id="add-employee">+ Add Employee</button>
+        </div>
+        <div class="card"><div class="table-wrap" id="employee-table"></div></div>
+      </section>
+
+      <!-- Analytics -->
+      <section id="analytics" class="page">
+        <div class="toolbar"><button class="btn primary" onclick="window.print()">Print Report</button></div>
+        <div id="a-stats" class="grid stats"></div>
+        <div class="grid two">
+          <div class="card"><h3>Department-wise Issues</h3><div class="chart-box"><canvas id="c-dept"></canvas></div></div>
+          <div class="card"><h3>Resource Usage (Bookings)</h3><div class="chart-box"><canvas id="c-usage"></canvas></div></div>
+          <div class="card"><h3>Monthly Issue Report</h3><div class="chart-box"><canvas id="c-month2"></canvas></div></div>
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section id="notifications" class="page">
+        <div class="toolbar"><button class="btn ghost" id="mark-read">Mark all as read</button></div>
+        <div class="card"><ul id="notif-list" class="list"></ul></div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="page">
+        <div class="grid two">
+          <div class="card"><h3>User Profile</h3><form id="profile-form">
+            <div class="field"><label>Name</label><input id="s-name"></div>
+            <div class="field"><label>Email</label><input id="s-email" type="email"></div>
+            <button class="btn primary">Save Profile</button></form></div>
+          <div class="card"><h3>Preferences</h3>
+            <label class="check"><input type="checkbox" id="s-dark"> Dark mode</label>
+            <label class="check"><input type="checkbox" id="s-notify"> Show notification toasts</label>
+            <hr><button class="btn danger" id="clear-data">Clear Demo Data</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal"><div class="modal-box">
+  <button class="close" id="modal-close">&times;</button>
+  <h3 id="modal-title"></h3><form id="modal-form" novalidate></form>
+</div></div>
+<div id="toasts"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
